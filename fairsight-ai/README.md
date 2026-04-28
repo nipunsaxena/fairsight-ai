@@ -13,10 +13,9 @@ fairsight-ai/
 ├── backend/
 │   ├── server.py
 │   └── requirements.txt
-├── frontend/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
+├── index.html
+├── style.css
+├── script.js
 ├── sample-data/
 │   └── sample.csv
 └── README.md
@@ -44,7 +43,7 @@ python backend/server.py
 The server will start on `http://127.0.0.1:5000/`.
 
 ### 4. Open Frontend
-You don't need a build step for the frontend. Simply open `frontend/index.html` in your web browser, or use a local development server like Live Server (VS Code).
+You don't need a build step for the frontend. Simply open `index.html` in your web browser, or use a local development server like Live Server (VS Code).
 
 ### 5. Test with Sample Data
 Upload the provided `sample-data/sample.csv` via the web interface to see the bias detection, charts, and AI-generated explanations in action.

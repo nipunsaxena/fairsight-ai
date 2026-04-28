@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FairSight AI — Bias Detection & Explainability</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>FairSight AI</h1>
+            <p>Bias Detection & Explainability Platform</p>
+        </header>
+
+        <section class="upload-section card">
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="csvFile" accept=".csv" hidden>
+                <button class="btn-primary" id="uploadBtn">Choose CSV File</button>
+                <p id="fileName">No file selected</p>
+            </div>
+            <button class="btn-action" id="analyzeBtn" disabled>Analyze Data</button>
+        </section>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Analyzing dataset...</p>
+        </div>
+
+        <div id="errorBox" class="hidden error-box"></div>
+
+        <section id="results" class="hidden">
+            <div class="dashboard grid">
+                <div class="card stat-card">
+                    <h3>Bias Score</h3>
+                    <div class="score" id="biasScore">0</div>
+                </div>
+                <div class="card stat-card">
+                    <h3>Male Average</h3>
+                    <div class="value" id="maleAvg">0</div>
+                </div>
+                <div class="card stat-card">
+                    <h3>Female Average</h3>
+                    <div class="value" id="femaleAvg">0</div>
+                </div>
+            </div>
+
+            <div class="grid layout-2-col">
+                <div class="card chart-container">
+                    <canvas id="salaryChart"></canvas>
+                </div>
+                <div class="card ai-explanation">
+                    <h3>AI Explanation & Fixes</h3>
+                    <div id="explanationText" class="markdown-content"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
